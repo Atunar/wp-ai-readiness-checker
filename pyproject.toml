@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wp-ai-readiness-checker"
+version = "0.1.0"
+description = "Safe public AI-readiness and security-hint checker for WordPress sites"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Raphael Babalola, Atunar Designs" }]
+keywords = ["wordpress", "ai-readiness", "llms.txt", "security-headers", "seo"]
+
+[project.scripts]
+wp-ai-check = "wp_ai_checker.__main__:main"
+
+[tool.setuptools]
+packages = ["wp_ai_checker"]
