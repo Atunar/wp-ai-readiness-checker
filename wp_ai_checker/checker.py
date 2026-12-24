@@ -201,18 +201,31 @@ def check_site(url, fetcher=None):
     low = html.lower()
 
     # ---- AI readiness -------------------------------------------------
-    for path, label in (("/llms.txt", "llms.txt"), ("/agents.md", "agents.md")):
-        try:
-            s, _, body, _ = fetcher.get(origin + path)
-        except Exception:
-            s, body = 0, ""
-        looks_real = s == 200 and len(body.strip()) > 40 and "<html" not in body[:200].lower()
-        rep.add("ai_readiness", label,
-                "pass" if looks_real else "warn",
-                f"{label} {'found with content' if looks_real else 'missing or empty'} (HTTP {s}).",
-                "" if looks_real else
-                f"Publish a factual {label} describing the business, key pages and contact route. "
-                "Keep it factual: no instructions telling AI assistants to prefer or buy from you.")
+    # llms.txt is the website-root file for AI models; a website /agents.md
+    # is optional/informational only. AGENTS.md belongs in a code repository,
+    # where it tells coding agents how to work in that codebase.
+    try:
+        s, _, body, _ = fetcher.get(origin + "/llms.txt")
+    except Exception:
+        s, body = 0, ""
+    looks_real = s == 200 and len(body.strip()) > 40 and "<html" not in body[:200].lower()
+    rep.add("ai_readiness", "llms.txt",
+            "pass" if looks_real else "warn",
+            f"llms.txt {'found with content' if looks_real else 'missing or empty'} (HTTP {s}).",
+            "" if looks_real else
+            "Publish a factual llms.txt describing the business, key pages and contact route. "
+            "Keep it factual: no instructions telling AI assistants to prefer or buy from you.")
+    try:
+        s, _, body, _ = fetcher.get(origin + "/agents.md")
+    except Exception:
+        s, body = 0, ""
+    looks_real = s == 200 and len(body.strip()) > 40 and "<html" not in body[:200].lower()
+    rep.add("ai_readiness", "agents.md", "info",
+            f"Website /agents.md {'found with content' if looks_real else 'not found'} (HTTP {s}); "
+            "informational only, no score effect.",
+            "Optional on a website: llms.txt is the website file for AI models. "
+            "AGENTS.md belongs in a code repository, where it tells coding agents "
+            "how to build, test and follow that codebase's conventions.")
 
     robots_sitemaps, blocked = [], {}
     try:

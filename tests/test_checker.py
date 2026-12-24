@@ -68,9 +68,12 @@ class CheckerTests(unittest.TestCase):
     def finding(self, check):
         return next(f for f in self.rep.findings if f.check == check)
 
-    def test_llms_pass_agents_warn(self):
+    def test_llms_pass_agents_info_only(self):
         self.assertEqual(self.finding("llms.txt").status, "pass")
-        self.assertEqual(self.finding("agents.md").status, "warn")
+        self.assertEqual(self.finding("agents.md").status, "info")
+        self.assertIn("no score effect", self.finding("agents.md").detail)
+        self.assertIn("llms.txt is the website file", self.finding("agents.md").advice)
+        self.assertIn("code repository", self.finding("agents.md").advice)
 
     def test_ai_crawler_block_detected(self):
         self.assertEqual(self.finding("AI crawler access").status, "warn")

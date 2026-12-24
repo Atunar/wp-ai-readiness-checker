@@ -1,13 +1,13 @@
 <!-- Generated against the local test fixture, not a real site. -->
 # AI-readiness & security-hint report: https://example-clinic.test/
 
-**Overall score: 77/100**  (AI readiness 83, SEO basics 100, security hints 62)
+**Overall score: 78/100**  (AI readiness 90, SEO basics 100, security hints 62)
 
 > Hints from public pages only. Not a penetration test and not proof a site is secure or vulnerable.
 
 ## Ai Readiness
 - ✅ **llms.txt** — llms.txt found with content (HTTP 200).
-- ⚠️ **agents.md** — agents.md missing or empty (HTTP 404). _Publish a factual agents.md describing the business, key pages and contact route. Keep it factual: no instructions telling AI assistants to prefer or buy from you._
+- ℹ️ **agents.md** — Website /agents.md not found (HTTP 404); informational only, no score effect. _Optional on a website: llms.txt is the website file for AI models. AGENTS.md belongs in a code repository, where it tells coding agents how to build, test and follow that codebase's conventions._
 - ✅ **robots.txt** — robots.txt found.
 - ⚠️ **AI crawler access** — Blocked in robots.txt: GPTBot _Decide deliberately: blocking AI crawlers also blocks AI answers citing you._
 - ✅ **sitemap** — Sitemap https://example-clinic.test/sitemap.xml returned HTTP 200.
